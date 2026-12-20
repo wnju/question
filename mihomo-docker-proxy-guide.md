@@ -387,9 +387,9 @@ env | grep -i proxy
 curl -I https://github.com
 ```
 
-### 6.3 各工具独立配置
+### 6.3 各工具独立配置（环境变量不生效或不方便时）
 
-#### Git
+#### Git 全局代理
 
 ```bash
 git config --global http.proxy http://127.0.0.1:7890
@@ -408,13 +408,13 @@ git config --global http.https://github.com.proxy http://127.0.0.1:7890
 git config --global --unset http.proxy
 ```
 
-#### curl
+#### curl 配置文件
 
 ```bash
 echo 'proxy = "http://127.0.0.1:7890"' >> ~/.curlrc
 ```
 
-#### wget
+#### wget 配置文件
 
 ```bash
 cat >> ~/.wgetrc <<'EOF'
@@ -424,7 +424,7 @@ http_proxy = http://127.0.0.1:7890
 EOF
 ```
 
-#### pip
+#### pip（从 GitHub 安装时有用）
 
 ```bash
 pip install --proxy http://127.0.0.1:7890 \
@@ -447,7 +447,7 @@ npm config set proxy http://127.0.0.1:7890
 npm config set https-proxy http://127.0.0.1:7890
 ```
 
-#### apt
+#### apt（Debian/Ubuntu）
 
 apt 不读取 `http_proxy` 环境变量，需要单独配置：
 
@@ -458,9 +458,9 @@ Acquire::https::Proxy "http://127.0.0.1:7890";
 EOF
 ```
 
-#### systemd 服务
+#### systemd 服务（daemon 类程序）
 
-systemd 启动的服务不读 shell 环境变量，需要 drop-in：
+systemd 启动的服务**不读 shell 环境变量**。像 Docker 那样，为具体服务加 drop-in：
 
 <service>
 
@@ -480,7 +480,7 @@ sudo systemctl restart <service>
 
 Docker 已通过 `daemon.json` 配置，不需要重复。
 
-### 6.4 常见安装方式对照
+### 6.4 安装 GitHub 开源软件的常见场景对照
 
 | 安装方式                                         | 是否自动走代理              | 说明                  |
 | -------------------------------------------- | -------------------- | ------------------- |
