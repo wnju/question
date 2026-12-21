@@ -8,4 +8,4 @@
 解决配置Nginx复杂的问题，使用脚本全自动配置、管理：[nginx-ssl-manager](https://github.com/wnju/nginx-ssl-manager)
 
 ### 3. 自建 Tailscale 纯IP访问的 derp 中继服务器
-自建 DERP 中继服务器，解决国内连接tailscale不稳定的问题[derp 中继服务器](derper.md)
+自建 DERP 中继服务器，解决国内连接tailscale不稳定的问题：[derp 中继服务器](derper.md)
