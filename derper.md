@@ -278,20 +278,17 @@ systemctl start derp
 tailscale netcheck
 ```
 
-正常状态!
-[状态图片](img/derp01.png)
+正常状态![状态图片](img/derp01.png)
 
 ```bash
 tailscale status
 ```
 
-正常状态!
-[状态图片](img/derp_ok.png)
+正常状态![状态图片](img/derp_ok.png)
 
 
 
-报错状态!
-[状态图片](img/derp_err.png)
+报错状态![状态图片](img/derp_err.png)
 
 
 
